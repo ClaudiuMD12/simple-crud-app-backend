@@ -14,8 +14,8 @@ app.use('/api/products', productRoute);
 app.get('/', (req, res) =>{
     res.send("Hello from node API updated");
 });
-
-mongoose.connect('mongodb+srv://Klaus:GuBiUMYiKFEOkNQ6@bckenddb.is7u0r4.mongodb.net/Node-API?appName=BckendDB')
+require('dotenv').config();
+mongoose.connect(process.env.MONGO_URI)
 .then(() => {
     console.log("Connected to database!");
     app.listen(3000, () =>{
